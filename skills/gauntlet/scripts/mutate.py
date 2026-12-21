@@ -98,7 +98,8 @@ def mutate(path, line_no, op, cmd, cwd, replacement=None, timeout=1800):
             except subprocess.TimeoutExpired:
                 code, out = 124, "timed out"
             # A kill caused by a compile error says nothing about the tests.
-            result = "survived" if code == 0 else "invalid" if COMPILE_ERROR.search(out) else "killed"
+            result = ("survived" if code == 0 else "did-not-run" if code in (126, 127)
+                      else "invalid" if COMPILE_ERROR.search(out) else "killed")
     finally:
         with open(path, "wb") as fh:
             fh.write(original)

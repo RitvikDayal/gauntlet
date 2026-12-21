@@ -25,11 +25,11 @@ Below, `gauntlet` means `<this skill's dir>/scripts/gauntlet.py` (executable; pr
 |---|---|
 | `gauntlet config --repo R` | merged config: defaults < `~/.config/gauntlet/config.toml` < `R/.gauntlet.toml` |
 | `gauntlet learn list --repo R` / `learn suggest --repo R --repo-name N` | lessons, and changes proposed from past runs |
-| `gauntlet worktrees --repo R --base origin/main (--head REF \| --pr N) --into S [--seat breaker]` | head + merge-base checkouts, plus a private pair per writing seat; `--clean` removes all and lists discarded files |
+| `gauntlet worktrees --repo R --base origin/main (--head REF \| --pr N) --into S [--seat breaker]` | head + merge-base checkouts, plus a private pair per writing seat; refuses to reuse a checkout at another commit; `--clean` removes all and lists discarded files |
 | `gauntlet detect --repo R --base B [--head H] [--pr N]` | test/coverage/e2e/dev commands, frontend stack, change groups, bots and reviewer CLIs |
 | `gauntlet gate --cmd C --head-dir D --base-dir D2 --out S` | run at both; `new-failures` belong to the change |
 | `gauntlet diffcov --repo R --base B --head H --report F` | coverage of changed lines (lcov, Cobertura, coverage.py, Istanbul, Go) |
-| `gauntlet mutate --file F --line N --op boundary\|negate\|replace\|delete --cmd C --cwd D` | `survived`: no test guards that line; `invalid`: didn't compile |
+| `gauntlet mutate --file F --line N --op boundary\|negate\|replace\|delete --cmd C --cwd D` | `survived`: no test guards that line; `invalid`: didn't compile; `did-not-run`: test command not found |
 | `gauntlet anchor --repo R --base B --head H path:line ...` | is the line in the diff (a valid inline-comment anchor)? |
 | `gauntlet slop --repo R --base B --head H --prose body.md` | slop candidates on added lines and prose |
 

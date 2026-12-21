@@ -76,9 +76,14 @@ def cmd_worktrees(a):
     base_sha = gitdiff.merge_base(a.base, head_sha, a.repo)
     os.makedirs(into, exist_ok=True)
     def add(path, sha):
-        if not os.path.isdir(path):
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            gitdiff.git(["worktree", "add", "--detach", path, sha], a.repo)
+        if os.path.isdir(path):
+            # Reusing a checkout at another commit would review stale code under the new SHA.
+            at = gitdiff.rev("HEAD", path)
+            if at != sha:
+                sys.exit(f"gauntlet worktrees: {path} is at {at[:10]}, not {sha[:10]}; run with --clean first")
+            return path
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        gitdiff.git(["worktree", "add", "--detach", path, sha], a.repo)
         return path
 
     paths = {name: add(os.path.join(into, name), sha) for name, sha in (("head", head_sha), ("base", base_sha))}
@@ -119,7 +124,7 @@ def cmd_anchor(a):
 def cmd_slop(a):
     added = {p: info["added"] for p, info in _diff(a).items()}
     out = {"code": slop.code_slop(added)}
-    prose = {p: info["added"] for p, info in added.items()
+    prose = {p: lines for p, lines in added.items()
              if os.path.splitext(p)[1].lower() in (".md", ".rst", ".txt")}
     if prose:
         out["docs"] = slop.prose_slop("\n".join(t for lines in prose.values() for t in lines.values()), "docs")

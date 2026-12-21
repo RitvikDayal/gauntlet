@@ -110,6 +110,10 @@ class GateTests(Repo):
             res = cli("gate", "--cmd", f"{sys.executable} -m pytest -q -rfE -p no:cacheprovider",
                       "--head-dir", out["head"], "--base-dir", out["base"])
             write(out["head"], "scratch_gauntlet_breaking_test.py", "x = 1\n")
+            r = subprocess.run([sys.executable, CLI, "worktrees", "--repo", self.root, "--base", "main",
+                                "--head", "main", "--into", wt], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)          # head moved: refuse to reuse the stale checkout
+            self.assertIn("run with --clean first", r.stderr)
             seat = cli("worktrees", "--repo", self.root, "--base", "main", "--head", "pr", "--into", wt,
                        "--seat", "breaker")["seats"]["breaker"]
             write(seat["head"], "b_gauntlet_breaking_test.py", "y = 2\n")
@@ -183,6 +187,11 @@ class MutateTests(Repo):
         boundary = mutate.mutate(path, 3, "replace", cmd, self.root, replacement="    if total > 100:")
         self.assertEqual(boundary["result"], "survived")  # the >= change has no test: exactly the finding we want
 
+    def test_missing_runner_is_not_a_kill(self):
+        res = mutate.mutate(os.path.join(self.root, "calc.py"), 4, "replace", "nosuchrunner_gauntlet", self.root,
+                            replacement="        return total")
+        self.assertEqual((res["result"], res["restored"]), ("did-not-run", True))
+
     def test_compile_breaking_mutation_is_invalid_not_killed(self):
         path = os.path.join(self.root, "calc.py")
         cmd = f"{sys.executable} -m unittest -q test_calc"
@@ -215,6 +224,12 @@ class SlopTests(Repo):
                               "b.ts": {1: "} catch (e) {", 2: "}"},
                               "c.py": {1: "except ValueError:", 2: "    log(e)"}})
         self.assertEqual(sorted((h["path"], h["line"]) for h in res["hits"]), [("a.py", 3), ("b.ts", 1)])
+
+    def test_slop_command_handles_doc_changes(self):
+        write(self.root, "README.md", "It's worth noting this.\n")
+        sh("git add -A", self.root)
+        out = cli("slop", "--repo", self.root, "--base", "pr")
+        self.assertEqual([h["kind"] for h in out["docs"]["hits"]], ["hedge"])
 
     def test_clean_change_has_no_hits(self):
         added = {"app/cart.py": {1: "def total(items):", 2: "    return sum(i.price for i in items)"}}

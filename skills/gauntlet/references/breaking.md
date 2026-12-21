@@ -45,6 +45,7 @@ gauntlet mutate --file <head>/<path> --line <n> --op boundary --cmd "<targeted t
 
 - `killed`: a test noticed. Good.
 - `invalid`: the mutation didn't compile, so it says nothing about the tests. Pick a mutation that compiles.
+- `did-not-run`: the test command wasn't found (exit 126 or 127). Fix the command; this is not evidence either way.
 - `survived`: no test guards that line. That is a **missing-test** finding, PROVEN by the mutation. Quote the before and after.
 - Use `--op delete` for a guard that is a whole line (`if not ok: return`), and `--op replace --with "<text>"` for a precise change such as `>=` to `>`.
 - Check `restored: true` in every result. If it is false, stop and fix the file by hand before anything else.
