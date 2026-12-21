@@ -1,0 +1,44 @@
+# Copy to <repo>/.gauntlet.toml (team settings) or ~/.config/gauntlet/config.toml (yours).
+# Repo settings override user settings, which override the defaults shown here.
+
+[review]
+effort = "ask"            # ask | quick | standard | deep | full
+post = "local"            # local | pending-review (pending reviews still need your yes per post)
+nits_on_others = false    # post nits on other people's PRs?
+max_findings = 15
+
+[agents]
+# Per stage: solo (one agent, then it attacks its own findings), multi (independent
+# reviewer agents, several times the cost), auto (multi when subagents are available and effort is
+# deep/full or the diff has 400+ changed lines), off.
+approach = "auto"
+review = "auto"
+break = "auto"
+ux = "solo"
+slop = "solo"
+verify = "auto"
+max_seats = 4
+external = ["codex", "coderabbit", "gemini"]   # reviewer CLIs Gauntlet may run when installed
+
+[bots]
+defer = []                # e.g. ["coderabbitai[bot]"]: triage their threads, don't duplicate them
+
+[commands]
+# Leave empty to auto-detect. Set when detection guesses wrong.
+test = ""
+integration = ""
+e2e = ""
+coverage = ""
+coverage_report = ""      # path the coverage command writes, e.g. "coverage/lcov.info"
+build = ""
+lint = ""
+typecheck = ""
+dev_server = ""
+dev_url = ""              # e.g. "http://localhost:5173"
+
+[guidelines]
+files = ["CONTRIBUTING.md", "AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md"]
+
+[browser]
+prefer = ["claude-in-chrome", "playwright-mcp", "chrome-devtools-mcp", "playwright-cli"]
+viewports = ["1440x900", "390x844"]

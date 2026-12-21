@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "gauntlet",
+  "description": "Adversarial code review skill for AI coding agents.",
+  "owner": {
+    "name": "Ritvik Dayal",
+    "url": "https://github.com/RitvikDayal"
+  },
+  "plugins": [
+    {
+      "name": "gauntlet",
+      "description": "Tries to break a change before it merges: tests at head vs base, breaking tests, mutation checks, diff coverage, browser UI pass, slop meter, independent reviewer agents.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

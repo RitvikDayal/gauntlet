@@ -1,0 +1,38 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # The harness itself is stdlib-only; one gate test drives a real pytest run.
+      - run: python -m pip install pytest
+      - run: python -m unittest discover -s tests -v
+      - name: eval scorer on the bundled sample report
+        run: |
+          python evals/run.py score evals/fixtures/py-cart evals/fixtures/py-cart/sample-report.md | tee score.json
+          python -c "import json; d = json.load(open('score.json')); assert d['missed'] == [], d"
+      - name: eval fixture builds
+        run: python evals/run.py setup evals/fixtures/py-cart "$RUNNER_TEMP/cart-eval"
+
+  plugin-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import json; [json.load(open(f)) for f in ('.claude-plugin/plugin.json', '.claude-plugin/marketplace.json')]"

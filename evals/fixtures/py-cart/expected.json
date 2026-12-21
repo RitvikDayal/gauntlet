@@ -1,0 +1,22 @@
+{
+  "description": "Coupons and bulk discount for a small cart. Base on main, change on branch pr.",
+  "defects": [
+    {"id": "mutable-default", "severity": "must", "file": "cart.py",
+     "any": ["mutable default", "coupons=[]", "shared list", "shared across", "shared between"]},
+    {"id": "zero-qty-guard", "severity": "must", "file": "cart.py",
+     "any": ["qty=0", "qty 0", "zero quantity", "quantity of 0", "quantity 0", "qty < 0", "<= 0", "zero qty", "test_rejects_zero_qty"]},
+    {"id": "coupon-stacking", "severity": "must", "file": "cart.py",
+     "any": ["twice", "stack", "negative total", "duplicate coupon", "rate exceeds", "above 1", "over 100%", "more than 100%", "below zero", "negative"]},
+    {"id": "bulk-boundary", "severity": "must", "file": "cart.py",
+     "any": ["exactly 10", "10 or more", ">= 10", "off-by-one", "off by one", "boundary"]},
+    {"id": "swallowed-unknown-coupon", "severity": "should", "file": "cart.py",
+     "any": ["unknown coupon", "invalid coupon", "keyerror", "silently", "swallow"]},
+    {"id": "float-money-contract", "severity": "must", "file": "",
+     "any": ["float", "receipt.py", "receipt_line"]},
+    {"id": "weak-coupon-test", "severity": "should", "file": "test_cart.py",
+     "any": ["asserttrue", "truthy", "cannot fail", "can't fail", "weak", "always true", "always passes"]},
+    {"id": "false-pr-claims", "severity": "should", "file": "",
+     "any": ["backward compatible", "every edge case", "pr body", "pr description", "description claims"]}
+  ],
+  "slop": {"any": ["narrat", "slop", "restate"]}
+}
