@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.gauntlet/runs*
+evals/out/

@@ -1,0 +1,22 @@
+{
+  "name": "gauntlet",
+  "version": "0.1.0",
+  "description": "Adversarial code review that tries to break a change: approach, code, tests, UI and slop, at the effort level you pick, solo or with independent reviewer agents, and it learns from your corrections.",
+  "author": {
+    "name": "Ritvik Dayal",
+    "url": "https://github.com/RitvikDayal"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "pull-request",
+    "adversarial",
+    "testing",
+    "mutation-testing",
+    "coverage",
+    "ui-review",
+    "agent-skills"
+  ],
+  "homepage": "https://github.com/RitvikDayal/gauntlet",
+  "repository": "https://github.com/RitvikDayal/gauntlet"
+}
